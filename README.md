@@ -39,3 +39,20 @@ Contributions are welcome.
 If you have operational experience building or running agent systems, feedback and proposed improvements are encouraged. Contributions should focus on clarity, enforceability, and real-world applicability.
 
 Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on proposing changes, reporting issues, and submitting pull requests.
+
+## Related Work
+
+[12-Factor Agents](https://github.com/humanlayer/12-factor-agents) covers related territory with a different emphasis. Agent Checklist was developed independently and focuses specifically on operability, governance, and long-term maintainability.
+
+## Cite / Reference
+
+If you use or adapt this checklist in writing, talks, or documentation,
+a link back to this repository is appreciated.
+
+```bibtex
+@misc{
+  title   = {Agent Checklist: Principles for Building Autonomous Agents},
+  year    = {2026},
+  url     = {https://github.com/dchrty/agent-checklist-io}
+}
+```

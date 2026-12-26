@@ -10,7 +10,7 @@ export default function Home() {
           {/* GitHub Link Top Right */}
           <div className="absolute top-0 right-0 mt-8 md:mt-12">
             <a
-              href="https://github.com/agent-checklist/agent-checklist-io"
+              href="https://github.com/dchrty/agent-checklist-io"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 font-mono text-sm uppercase tracking-wider hover:bg-black hover:text-white px-3 py-2 transition-all border border-transparent hover:border-black"
@@ -20,13 +20,13 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-8">
-            <h1 className="text-6xl md:text-8xl font-sans font-bold tracking-tighter uppercase leading-none">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-8">
+            <h1 className="text-[clamp(2.6rem,14vw,3.75rem)] md:text-8xl font-sans font-bold tracking-tighter uppercase leading-none">
               Agent<br/>Checklist
             </h1>
             <div className="mb-2">
               <span className="inline-block bg-black text-white px-3 py-1 font-mono text-xs uppercase tracking-widest">
-                Manifesto v1.0
+                Manifesto v1.1
               </span>
             </div>
           </div>
@@ -35,16 +35,18 @@ export default function Home() {
             Principles for building agents that are durable, inspectable, and safe to evolve.
           </p>
 
-          <div className="flex flex-col gap-6 items-start">
+          <div className="flex flex-wrap gap-5 items-center">
             <a href="/vision" className="inline-block bg-black text-white px-8 py-4 font-mono text-sm uppercase tracking-widest hover:bg-white hover:text-black hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-black transition-all">
               Read the Vision
             </a>
+            <a href="#principle-6" className="font-mono text-sm underline underline-offset-4">New in 1.1 · Verify Outcomes Independently ↓</a>
           </div>
+
         </section>
 
         {/* Checklist Grid View */}
-        <section className="py-16 border-b-2 border-black">
-          <h2 className="font-mono text-xs uppercase tracking-widest mb-8 text-muted-foreground">Index</h2>
+        <section id="index" className="py-10">
+          <h2 className="font-mono text-xs uppercase tracking-widest mb-8 text-muted-foreground">Index / 12 principles</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
             {principles.map((principle) => (
               <a
@@ -68,22 +70,22 @@ export default function Home() {
         </section>
 
         {/* Detailed View */}
-        <section className="pt-24 space-y-32">
+        <section className="pt-8 space-y-20">
           {principles.map((principle) => (
             <article
               key={principle.id}
               id={`principle-${principle.id}`}
-              className="group"
+              className="group scroll-mt-6"
             >
               <div className="flex flex-col md:flex-row gap-8 md:gap-16 border-t border-black pt-8">
                 <div className="md:w-1/4 shrink-0">
-                  <div className="font-mono text-6xl md:text-7xl font-bold text-black/10 group-hover:text-black transition-colors duration-500">
+                  <div className="font-mono text-6xl md:text-7xl font-bold text-black/30 group-hover:text-black transition-colors duration-500">
                     {principle.id.toString().padStart(2, '0')}
                   </div>
                 </div>
 
-                <div className="md:w-3/4">
-                  <h2 className="text-4xl font-bold mb-4 uppercase tracking-tight">{principle.title}</h2>
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-3xl md:text-4xl font-bold mb-4 uppercase tracking-tight">{principle.title}</h2>
                   <div className="inline-block bg-muted px-3 py-1 mb-8">
                     <h3 className="text-sm font-mono font-medium uppercase tracking-wider">
                       {principle.summary}
@@ -92,18 +94,46 @@ export default function Home() {
                   <p className="text-xl md:text-2xl leading-relaxed font-light text-foreground/90 max-w-prose">
                     {principle.description}
                   </p>
+                  {principle.id === 6 && (
+                    <aside className="my-7 border-l-4 border-black bg-muted p-5">
+                      <h3 className="font-mono text-xs uppercase tracking-widest mb-2">Example / Calendar agent</h3>
+                      <p>A booking request times out. The agent retries and reports success. Query the calendar using a read-only connection. Exactly one event should exist with the requested time and guests. Two matching events fail the check, even if the retry returned success.</p>
+                    </aside>
+                  )}
+                  <a href="#index" className="inline-block mt-4 font-mono text-xs uppercase underline underline-offset-4">Back to index ↑</a>
                 </div>
               </div>
             </article>
           ))}
         </section>
 
+        <section className="mt-20 border-t-2 border-black pt-8" id="references">
+          <h2 className="text-3xl font-bold uppercase">Further reading</h2>
+          <p className="my-4">Anthropic engineering articles that informed this revision.</p>
+          {[
+            ["Nov 2026", "Building strong safety evaluations", "building-strong-safety-evaluations"],
+            ["Nov 2026", "The components of agent memory", "components-of-agent-memory"],
+            ["May 2026", "How we contain Claude across products", "how-we-contain-claude"],
+            ["Apr 2026", "Scaling Managed Agents with stable interfaces", "managed-agents"],
+            ["Mar 2026", "Harness design for long-running apps", "harness-design-long-running-apps"]
+          ].map(([date, title, slug]) => (
+            <a key={slug} className="flex gap-5 border-t border-border py-4 hover:underline" href={`https://www.anthropic.com/research/${slug}`} target="_blank" rel="noopener noreferrer">
+              <span className="font-mono text-sm shrink-0">{date}</span>{title} ↗
+            </a>
+          ))}
+          <div className="mt-10">
+            <h2 className="font-mono text-xs uppercase tracking-widest mb-4 text-muted-foreground">Cite / Reference</h2>
+            <p className="text-sm font-light max-w-prose">
+              If you use or adapt this checklist, a <a href="https://github.com/dchrty/agent-checklist-io?tab=readme-ov-file#cite--reference" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">link back to the repo</a> is appreciated.
+            </p>
+          </div>
+        </section>
         {/* Footer */}
-        <footer className="pt-32 pb-16 border-t-2 border-black mt-32 flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
+        <footer className="pt-10 pb-8 border-t-2 border-black mt-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
           <div>
             <div className="font-bold text-2xl mb-2">AGENT CHECKLIST</div>
             <p className="text-sm text-muted-foreground max-w-md">
-              Constructed for the builders of tomorrow's autonomous systems.
+              Constructed for builders of autonomous agents.
             </p>
           </div>
           <div className="font-mono text-xs text-muted-foreground">

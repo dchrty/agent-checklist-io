@@ -7,75 +7,75 @@ export interface Principle {
 
 export const principles: Principle[] = [
   {
-    id: 1,
-    title: "Declare Agent Identity",
-    summary: "Define domain and boundaries",
-    description: "An agent is an actor with a defined domain. Give it a stable identity that establishes what it exists to do and the boundaries within which it operates. This includes a clear goal or charter, an explicit scope of responsibility, an owner, and an authority profile describing what actions are permitted without escalation."
+    "id": 1,
+    "title": "Declare Agent Identity",
+    "summary": "Name the owner and the limits of authority",
+    "description": "Give every agent a stable identity, a purpose and an accountable owner. Spell out which decisions it can make alone, which need approval and which it must decline."
   },
   {
-    id: 2,
-    title: "Version the Agent",
-    summary: "Serialize, diff, and replay",
-    description: "Treat the agent as a versioned bundle: prompts, policies, tool contracts, memory schemas, planners, and evaluators. If you cannot serialize it, diff it, and replay it, you cannot debug it or claim meaningful progress."
+    "id": 2,
+    "title": "Version the Agent",
+    "summary": "Reconstruct what ran and how it was scored",
+    "description": "Record the model, prompts, policies, tool contracts and memory schema for each release. Version evaluation cases, graders and rubrics separately so a scoring change cannot masquerade as an improvement."
   },
   {
-    id: 3,
-    title: "Make Hyperparameters Configurable",
-    summary: "Control behavior with levers",
-    description: "Agent behavior should be controlled by configurable levers rather than code changes. These include model selection, decoding parameters, planning depth, reflection depth, retrieval settings, tool availability, and budget targets."
+    "id": 3,
+    "title": "Make Behavior Configurable",
+    "summary": "Make changes easy to isolate",
+    "description": "Expose the settings that shape behavior, including model choice, retrieval depth, tool availability and spending limits. Give each setting a safe default and keep mandatory restrictions outside the agent’s control."
   },
   {
-    id: 4,
-    title: "Run Under a Harness",
-    summary: "Execute inside a standard harness",
-    description: "Agents must execute inside a standard harness that controls inputs, metrics, budgets, and tooling. The harness defines what counts as a run, how failures are handled, how retries work, and when execution terminates."
+    "id": 4,
+    "title": "Layer Intelligence Over Deterministic Systems",
+    "summary": "Use judgment where the rules run out",
+    "description": "Start with the parts you can specify exactly. Use code to enforce permissions, calculate values and apply state changes. Give the model room to interpret intent, resolve ambiguity and propose the next action. As the model improves, revisit which decisions the harness needs to make for it."
   },
   {
-    id: 5,
-    title: "Externalize Context",
-    summary: "Context lives outside the model",
-    description: "The context window is a materialized view of external context. Authoritative context lives outside the model in explicit, durable state such as files, databases, memories, plans, indexes, retrieved facts, and working sets."
+    "id": 5,
+    "title": "Engineer Context and Memory",
+    "summary": "Decide what to remember and when to forget",
+    "description": "Keep authoritative state outside the model. Distinguish temporary observations from durable knowledge. Record where a memory came from, who may use it and what evidence should cause it to expire or change."
   },
   {
-    id: 6,
-    title: "Version Your Evals",
-    summary: "Evaluators are artifacts, not opinions",
-    description: "Evaluators, rubrics, judge prompts, scoring functions, and datasets are artifacts, not opinions. Store and version them so changes in scores are attributable to agent changes rather than shifting measurement."
+    "id": 6,
+    "title": "Verify Outcomes Independently",
+    "summary": "Define what would prove the task is done",
+    "description": "An agent’s claim of success is a hypothesis. Define the acceptance criteria before the run and verify them against evidence the agent cannot rewrite. Use executable tests, direct observations or formal proofs for precisely specified properties."
   },
   {
-    id: 7,
-    title: "Declare Guardrails",
-    summary: "Define the non-negotiables",
-    description: "Guardrails are the agent's non-negotiables: termination rules, safety constraints, permission boundaries, schema validity requirements, grounding requirements, escalation rules, and data-handling constraints."
+    "id": 7,
+    "title": "Enforce Containment Boundaries",
+    "summary": "Limit the damage a mistake can cause",
+    "description": "Enforce access controls where actions happen. Restrict credentials, file access and network destinations to what the task requires. A tool should refuse an unauthorized operation even when the model asks for it confidently."
   },
   {
-    id: 8,
-    title: "Optimize With Budgets",
-    summary: "Make tradeoffs visible",
-    description: "Budgets are part of the objective. Tokens, latency, tool calls, and cost must be measured and optimized alongside quality or the system will drift into impractical behavior."
+    "id": 8,
+    "title": "Optimize With Budgets",
+    "summary": "Measure the cost of a verified result",
+    "description": "Set limits for time, tokens, retries and tool calls across the entire task, including delegated work. Compare cost per verified success so cheap failures cannot make a release look efficient."
   },
   {
-    id: 9,
-    title: "Make Decisions Traceable",
-    summary: "Emit machine-readable decision records",
-    description: "Agents should emit a machine-readable decision record that makes outcomes inspectable without exposing private reasoning. This record should capture what was decided, what evidence was used, what external actions were taken, and what guardrails or approvals were involved."
+    "id": 9,
+    "title": "Make Decisions Traceable",
+    "summary": "Connect actions to evidence",
+    "description": "Record which inputs, permissions and observations led to consequential actions. Capture tool results, state changes and verification evidence. Redact sensitive fields and keep private reasoning out of the record."
   },
   {
-    id: 10,
-    title: "Package Tools as Components",
-    summary: "Reusable with clear interfaces",
-    description: "Tools are reusable components. A packaged tool has a schema-defined interface, documented semantics, explicit permission scope, defined failure modes, timeouts, idempotency or retry behavior, and a harness-friendly mock or simulator."
+    "id": 10,
+    "title": "Package Tools as Components",
+    "summary": "Make side effects predictable",
+    "description": "Give each tool a typed interface and document what it changes. Specify timeouts, failure modes and whether retrying is safe. When a request times out after a write, the agent needs a way to discover what actually happened."
   },
   {
-    id: 11,
-    title: "Enable Human Override",
-    summary: "Interruptible, steerable, resumable",
-    description: "Agents must be operable in the real world. They should be interruptible, steerable, and resumable. Provide mechanisms to stop, pause, or approve steps, override tool choices, inject constraints, and hand off to a human with a clear audit trail."
+    "id": 11,
+    "title": "Enable Human Override",
+    "summary": "Let people pause, inspect and resume",
+    "description": "Give operators a way to halt work, review pending actions and change direction. A handoff should show what has already changed, what remains uncertain and which decisions need approval."
   },
   {
-    id: 12,
-    title: "Treat Outputs as Training Data",
-    summary: "Production feeds back into the system",
-    description: "Every run produces value beyond its immediate result. Persist outputs, intermediate artifacts, outcomes, and human edits so they can be reused for future training, preference learning, eval expansion, and regression prevention."
+    "id": 12,
+    "title": "Build Continuous Feedback Loops",
+    "summary": "Turn failures into regression tests",
+    "description": "Review real failures and human corrections. With appropriate permission, convert representative cases into sanitized evaluations. Track repeated trials, regressions and unexpected side effects across releases."
   }
 ];
